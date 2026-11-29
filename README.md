@@ -60,6 +60,56 @@ python3 pdf2md_all.py book.pdf -o book.md
 
 On Windows, activate with `.venv\Scripts\activate` instead.
 
+<details>
+<summary><b>Alternative: install with apt-get (Debian/Ubuntu) or Homebrew (macOS/Linux)</b></summary>
+
+**apt-get (Debian, Ubuntu).** Install Python and the venv module from the system
+packages, then PyMuPDF inside the virtual environment:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y git python3 python3-venv python3-pip
+git clone https://github.com/machinarii/pdf2md.git
+cd pdf2md
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+The distribution package `python3-fitz` also provides PyMuPDF without pip, but
+many releases ship a version older than the required 1.24. If you use it, check
+first: `python3 -c "import pymupdf; print(pymupdf.VersionBind)"`.
+
+Optional tools for OCR and DOC/ODT/RTF input:
+
+```bash
+sudo apt-get install -y tesseract-ocr tesseract-ocr-eng   # OCR (add other tesseract-ocr-<lang> packs as needed)
+sudo apt-get install -y libreoffice-core libreoffice-writer   # DOC, ODT, RTF conversion
+```
+
+**Homebrew (macOS, Linux).** Homebrew packages PyMuPDF as a formula, so no
+virtual environment or pip is needed:
+
+```bash
+brew install python pymupdf
+git clone https://github.com/machinarii/pdf2md.git
+cd pdf2md
+"$(brew --prefix python)/bin/python3" pdf2md_all.py book.pdf -o book.md
+```
+
+Run the script with Homebrew's Python, which is the interpreter the `pymupdf`
+formula installs into. You can also use Homebrew only for Python and follow the
+venv steps above.
+
+Optional tools for OCR and DOC/ODT/RTF input:
+
+```bash
+brew install tesseract tesseract-lang   # OCR with all language packs
+brew install --cask libreoffice         # DOC, ODT, RTF conversion (macOS)
+```
+
+</details>
+
 ```bash
 python3 pdf2md_all.py paper.pdf --no-toc -o paper.md
 python3 pdf2md_all.py book.epub -o book.md
