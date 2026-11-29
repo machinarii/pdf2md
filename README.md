@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" alt="pdf2md — From printed pages to readable Markdown" width="100%">
+  <img src="docs/assets/banner.png" alt="pdf2md: loose pages drifting from library shelves and straightening into lines of light. From scanned chaos to clean markdown." width="100%">
 </p>
 
 <h1 align="center">pdf2md</h1>
