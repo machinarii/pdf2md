@@ -47,7 +47,10 @@ formats. The converter ships as one Python file with no required model download.
 
 ## Quick start
 
-Requires **Python 3.10+**. Clone the repository and install its dependency:
+Requires **Python 3.10+**. Pick one setup, then run the converter.
+
+<details>
+<summary><b>Setup A: pip in a virtual environment (any OS)</b></summary>
 
 ```bash
 git clone https://github.com/machinarii/pdf2md.git
@@ -60,11 +63,13 @@ python3 pdf2md_all.py book.pdf -o book.md
 
 On Windows, activate with `.venv\Scripts\activate` instead.
 
-<details>
-<summary><b>Alternative: install with apt-get (Debian/Ubuntu) or Homebrew (macOS/Linux)</b></summary>
+</details>
 
-**apt-get (Debian, Ubuntu).** Install Python and the venv module from the system
-packages, then PyMuPDF inside the virtual environment:
+<details>
+<summary><b>Setup B: apt-get (Debian, Ubuntu)</b></summary>
+
+Install Python and the venv module from the system packages, then PyMuPDF
+inside the virtual environment:
 
 ```bash
 sudo apt-get update
@@ -74,6 +79,7 @@ cd pdf2md
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+python3 pdf2md_all.py book.pdf -o book.md
 ```
 
 The distribution package `python3-fitz` also provides PyMuPDF without pip, but
@@ -87,8 +93,12 @@ sudo apt-get install -y tesseract-ocr tesseract-ocr-eng   # OCR (add other tesse
 sudo apt-get install -y libreoffice-core libreoffice-writer   # DOC, ODT, RTF conversion
 ```
 
-**Homebrew (macOS, Linux).** Homebrew packages PyMuPDF as a formula, so no
-virtual environment or pip is needed:
+</details>
+
+<details>
+<summary><b>Setup C: Homebrew (macOS, Linux)</b></summary>
+
+Homebrew packages PyMuPDF as a formula, so no virtual environment or pip is needed:
 
 ```bash
 brew install python pymupdf
@@ -98,8 +108,8 @@ cd pdf2md
 ```
 
 Run the script with Homebrew's Python, which is the interpreter the `pymupdf`
-formula installs into. You can also use Homebrew only for Python and follow the
-venv steps above.
+formula installs into. You can also use Homebrew only for Python and follow
+Setup A.
 
 Optional tools for OCR and DOC/ODT/RTF input:
 
@@ -109,6 +119,8 @@ brew install --cask libreoffice         # DOC, ODT, RTF conversion (macOS)
 ```
 
 </details>
+
+More examples:
 
 ```bash
 python3 pdf2md_all.py paper.pdf --no-toc -o paper.md
